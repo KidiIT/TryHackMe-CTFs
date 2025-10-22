@@ -4,14 +4,18 @@
 Recover the flag hidden in ciphertexts using XOR and a known plaintext.
 
 ## Tools Used
-- Wireshark
-- Python
+- Wireshark (for packet capture inspection)  
+- Python (for XOR operations)  
 
-## Files
-- `scripts/xor_recover.py`  (optional)
-- `images/wireshark-01.png`
-- `images/xor-steps-01.png`
+## Approach
+1. Exported the two ciphertexts from the challenge (sanitized).  
+2. XORed the ciphertexts (`ct1 ⊕ ct2`) to remove the shared keystream.  
+3. Applied known plaintext to extract the keystream and recover the target plaintext.  
 
-### Screenshots
-![Wireshark screenshot](images/wireshark-01.png)
-![XOR steps screenshot](images/xor-steps-01.png)
+### Python Snippet (sanitized)
+```python
+import sys
+a = open(sys.argv[1],"rb").read()
+b = open(sys.argv[2],"rb").read()
+res = bytes([x ^ y for x,y in zip(a,b)])
+print(res.hex())
